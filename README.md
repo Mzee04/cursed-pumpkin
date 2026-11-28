@@ -65,7 +65,7 @@ cd web && python3 -m http.server 8000
 # open http://localhost:8000
 ```
 - **Replay** steps through the recorded Esmeralda game, showing *what the public sees* next to *what the players know*.
-- **Live game** reads the game component from the indexer in [`web/networks.json`](web/networks.json). The committed default is Ootle mainnet (`https://indexer-a.ootle.tari.com`, then `https://indexer-b.ootle.tari.com`). The indexer returns substate values as CBOR; `web/bor.js` decodes them with the vendored `@tari-project/ootle-wasm-bor` 0.50.1 blob. The header's network selector (or `?network=esmeralda`) switches indexer, explorer, and addresses to the recorded Esmeralda game.
+- **Live game** reads the game component from the indexer in [`web/networks.json`](web/networks.json). The committed default is Ootle mainnet ([indexer-a](https://indexer-a.ootle.tari.com/health), then [indexer-b](https://indexer-b.ootle.tari.com/health)). These are JSON API endpoints — the site root returns 404, and `/health` was verified live on 28 Nov 2026. The indexer returns substate values as CBOR; `web/bor.js` decodes them with the vendored `@tari-project/ootle-wasm-bor` 0.50.1 blob. The header's network selector (or `?network=esmeralda`) switches indexer, explorer, and addresses to the recorded Esmeralda game.
 - **Am I haunted?** needs the **Sapient** extension (or Tari Universe) on the selected network. It scans your wallet for this game's PUMPKIN and signs an ownership challenge with the pumpkin's one-time key, then checks that the key matches the live UTXO's on-chain `auth.Key`. It spends nothing.
 
 ### Template tests
@@ -85,7 +85,7 @@ python3 -m venv .venv && .venv/bin/pip install -r client/requirements.txt   # Py
 E=".venv/bin/python client/esmeralda.py"
 $E keys                     # four throwaway players (stored in secrets/, git-ignored)
 # The genesis faucet is empty after the November 2026 reset (`tap` tries it and says so).
-# Claim testnet tTARI from https://testnet-faucet.taritracker.com/ as a public payout to the host address `keys` prints.
+# Claim testnet tTARI from https://testnet-faucet.taritracker.com/ (verified live 28 Nov 2026) as a public payout to the host address `keys` prints.
 $E publish 30000000         # publish the template (this rebuild paid about 6.3 tTARI)
 $E create 1 1               # midnight in 1 epoch, reveal window of 1 epoch
 $E gas; for n in Vampire Mummy Witch Ghost; do $E join $n; done
